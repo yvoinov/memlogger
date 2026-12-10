@@ -6,13 +6,13 @@
 # Process this file with autoconf to produce a configure script.
 
 m4_define([VERSION_MAJOR],[2])
-m4_define([VERSION_MINOR],[3])
+m4_define([VERSION_MINOR],[4])
 m4_define([VERSION_MICRO],[0])
 
 AC_INIT(memlogger, m4_defn([VERSION_MAJOR]).m4_defn([VERSION_MINOR]).m4_defn([VERSION_MICRO]), [], memlogger)
 
 MEMLOGGER_CURRENT=5
-MEMLOGGER_REVISION=0
+MEMLOGGER_REVISION=1
 MEMLOGGER_AGE=3
 # 1.0.0 had 1:0:0
 # 1.0.1 had 1:1:0
@@ -72,6 +72,7 @@ MEMLOGGER_AGE=3
 # 4.2.1 had 4:1:2
 # 4.2.2 had 4:2:2
 # 5.0.3 had 5:3:0
+# 5.1.3 had 5:3:1
 
 #   Current  -- the number of the binary API that we're implementing
 #   Revision -- which iteration of the implementation of the binary
@@ -105,6 +106,8 @@ AM_INIT_AUTOMAKE([subdir-objects])
 AM_MAINTAINER_MODE
 AM_SILENT_RULES([yes])
 
+LT_INIT
+
 dnl Detect the canonical host and target build environment
 AC_CANONICAL_HOST
 dnl Get system canonical name
@@ -120,7 +123,6 @@ dnl Checks for programs
 AC_PROG_CXX([clang++ g++])
 AC_LANG([C++])
 AX_CXX_HAVE_STL
-AM_PROG_AR
 AC_PROG_CPP
 AC_PROG_INSTALL
 AC_PROG_LN_S
@@ -132,7 +134,10 @@ if test "x$ac_cv_path_GREP" = "xno"; then
   AC_MSG_ERROR([grep was not found; install it first])
 fi
 
-LT_INIT
+AC_PATH_PROGS([GZIP], [pigz gzip], [no])
+AS_IF([test "x$GZIP" = "xno"], [AC_MSG_ERROR([gzip not found])])
+AS_IF([$GZIP -V 2>&1 | $GREP -i pigz >/dev/null 2>&1], [GZIP_ENV="-11"])
+AC_SUBST([GZIP_ENV])
 
 dnl Check STL
 if test "x$ax_cv_cxx_have_stl" = "xno"; then
