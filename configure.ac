@@ -106,7 +106,7 @@ AM_INIT_AUTOMAKE([subdir-objects])
 AM_MAINTAINER_MODE
 AM_SILENT_RULES([yes])
 
-LT_INIT
+LT_INIT([disable-static])
 
 dnl Detect the canonical host and target build environment
 AC_CANONICAL_HOST
