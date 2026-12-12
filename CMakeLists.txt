@@ -4,6 +4,7 @@ project(memlogger VERSION 2.4.0 LANGUAGES CXX)
 
 option(ENABLE_RELEASE "Enable release build" ON)
 option(ENABLE_TOPDIR "Enable including package top dir to distribution" OFF)
+option(BUILD_SHARED_LIBS "Build shared libraries" ON)
 
 include(CheckCXXSourceCompiles)
 
@@ -144,8 +145,10 @@ set(CPACK_SET_DESTDIR ON)
 
 set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY ${ENABLE_TOPDIR})
 
-set(CPACK_SOURCE_GENERATOR "TBZ2;TGZ")
-set(CPACK_GENERATOR "TBZ2;TGZ")
+set(CPACK_SOURCE_GENERATOR "TBZ2;TGZ;TXZ")
+set(CPACK_GENERATOR "TBZ2;TGZ;TXZ")
+
+set(CPACK_ARCHIVE_COMPRESSION_LEVEL 9)
 
 set(CPACK_SOURCE_IGNORE_FILES
     /.git
@@ -164,6 +167,7 @@ set(CPACK_SOURCE_IGNORE_FILES
     /libmemlogger.*
     /*.gz
     /*.bz2
+    /*.xz
 )
 
 include(CPack)
